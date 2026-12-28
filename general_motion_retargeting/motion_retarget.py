@@ -151,8 +151,17 @@ class GeneralMotionRetargeting:
         # scale human data in local frame
         human_data = self.to_numpy(human_data)
         human_data = self.scale_human_data(human_data, self.human_root_name, self.human_scale_table)
+        
+        root_pos, root_quat = human_data[self.human_root_name]
+        
         human_data = self.offset_human_data(human_data, self.pos_offsets1, self.rot_offsets1)
+        
+        root_pos, root_quat = human_data[self.human_root_name]
+        
         human_data = self.apply_ground_offset(human_data)
+        
+        root_pos, root_quat = human_data[self.human_root_name]
+        
         if offset_to_ground:
             human_data = self.offset_human_data_to_ground(human_data)
         self.scaled_human_data = human_data
